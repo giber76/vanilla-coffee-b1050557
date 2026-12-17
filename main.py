@@ -11,6 +11,8 @@ Scent: espresso softened by vanilla cream, oat praline and cocoa, lifted by oran
 
 def main():
     assert len(ENTRY) <= 800, len(ENTRY)
+    for marker in ("Room Scent Only", "85°C", "never on skin"):
+        assert marker in ENTRY, marker
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
